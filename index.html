@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section id="stage" data-state="idle">
+      <div id="robot" aria-hidden="true">🤖</div>
+      <span id="indicator" data-state="idle" aria-hidden="true"></span>
+    </section>
+
+    <section id="controls">
+      <button id="startBtn" type="button">Start</button>
+      <button id="stopBtn" type="button" disabled>Stop</button>
+    </section>
+
+    <section id="banner" hidden>
+      <p id="banner-text"></p>
+    </section>
+
+    <section id="map-picker">
+      <select id="mapSelect" aria-label="Conversation"></select>
+    </section>
+  </main>
+
+  <script type="module" src="app.js?v=4"></script>
+</body>
+</html>

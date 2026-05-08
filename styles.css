@@ -1,0 +1,141 @@
+:root {
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --listening: #cc3832;
+  --speaking: #4cc382;
+  --warn: #cc6932;
+  --muted: #555;
+  --border: #222;
+  --surface: #131313;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-wrap: pretty;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem;
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+}
+
+#stage {
+  text-align: center;
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+#robot {
+  font-size: 7rem;
+  line-height: 1;
+}
+
+#indicator {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: background 200ms ease;
+  display: inline-block;
+}
+#indicator[data-state="listening"] {
+  background: var(--listening);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+#indicator[data-state="asking"],
+#indicator[data-state="responding"] {
+  background: var(--speaking);
+}
+#indicator[data-state="heard"] {
+  background: var(--speaking);
+  opacity: 0.55;
+}
+#indicator[data-state="error"] {
+  background: var(--warn);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.85); }
+}
+
+#controls {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+button {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+button:hover:not(:disabled) {
+  background: #1c1c1c;
+  border-color: #333;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#banner {
+  padding: 0.75rem 1rem;
+  background: rgba(204, 56, 50, 0.12);
+  border: 1px solid var(--listening);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  width: 100%;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  word-break: break-word;
+}
+#banner p { margin: 0; }
+
+#map-picker {
+  display: flex;
+  justify-content: center;
+}
+#map-picker select {
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  max-width: 12rem;
+}
+#map-picker select:hover {
+  color: var(--fg);
+  border-color: #333;
+}
